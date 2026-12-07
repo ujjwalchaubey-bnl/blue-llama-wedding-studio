@@ -1,0 +1,741 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  /* Blue Llama brand tokens */
+  --color-ivory: var(--ivory);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-llama: var(--llama);
+  --color-gold: var(--gold);
+  --color-placeholder: var(--placeholder);
+  --color-paper: var(--paper);
+}
+
+:root {
+  --radius: 0.125rem;
+  /* Brand palette */
+  --ivory: oklch(0.974 0.01 81.8); /* #FAF6EF */
+  --sand: oklch(0.928 0.021 79.1); /* #EFE6D8 */
+  --ink: oklch(0.2411 0.0285 56.4); /* #2A1C12 — the brand's warm dark: text, dark sections, name band, footer */
+  --llama: oklch(0 0 0); /* #000000 — the live site's brand black (buttons, logo); token name kept from v1 */
+  --gold: oklch(0.677 0.09 87.4); /* #AF9453 — the live site's gold; lines only, never text */
+  --placeholder: oklch(0.937 0.01 87.5); /* #EDEAE3 */
+  --paper: oklch(1 0 0);
+  --shadow-polaroid: 0 12px 30px color-mix(in oklab, var(--ink) 12%, transparent);
+  --shadow-polaroid-lift: 0 20px 40px color-mix(in oklab, var(--ink) 18%, transparent);
+  /* One even veil over the whole hero film (brand black 50%, constant on every frame) */
+  --hero-veil: color-mix(in oklab, var(--llama) 50%, transparent);
+  --shadow-film-text: 0 1px 8px color-mix(in oklab, var(--llama) 85%, transparent);
+  --shadow-film-logo: 0 2px 8px color-mix(in oklab, var(--llama) 70%, transparent);
+  --shadow-card: 0 8px 24px color-mix(in oklab, var(--ink) 6%, transparent);
+  --shadow-card-lift: 0 16px 36px color-mix(in oklab, var(--ink) 12%, transparent);
+  --glow-gold: radial-gradient(
+    ellipse at center,
+    color-mix(in oklab, var(--gold) 12%, transparent) 0%,
+    transparent 70%
+  );
+
+  --background: var(--ivory);
+  --foreground: var(--ink);
+  --card: var(--sand);
+  --card-foreground: var(--ink);
+  --popover: var(--ivory);
+  --popover-foreground: var(--ink);
+  --primary: var(--llama);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--sand);
+  --secondary-foreground: var(--ink);
+  --muted: var(--sand);
+  --muted-foreground: var(--ink);
+  --accent: var(--sand);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: var(--ivory);
+  --border: color-mix(in oklab, var(--gold) 45%, transparent);
+  --input: color-mix(in oklab, var(--ink) 20%, transparent);
+  --ring: var(--llama);
+  --chart-1: var(--llama);
+  --chart-2: var(--gold);
+  --chart-3: var(--ink);
+  --chart-4: var(--ink);
+  --chart-5: var(--sand);
+  --sidebar: var(--ivory);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--llama);
+  --sidebar-primary-foreground: var(--ivory);
+  --sidebar-accent: var(--sand);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--llama);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+}
+
+/* ---------- Layout ---------- */
+/* Content container: 1200px max + 32px gutters */
+@utility container-bl {
+  width: 100%;
+  max-width: 1264px;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+
+/* Section padding: 72 mobile, 96 tablet, 120 desktop */
+@utility section-pad {
+  padding-block: 72px;
+  @media (width >= 48rem) {
+    padding-block: 96px;
+  }
+  @media (width >= 80rem) {
+    padding-block: 120px;
+  }
+}
+
+/* ---------- Type scale ----------
+   Sweet spot between the client's first size list and the reference sites (Emily Dumont,
+   Aubrey & Brandon, Alison Mae), leaning toward the references: thinner, lighter headings,
+   smaller body and labels. Breakpoints: mobile ≤767 / tablet 768–1279 / desktop ≥1280. */
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 42px;
+  line-height: 46px;
+  @media (width >= 48rem) {
+    font-size: 56px;
+    line-height: 60px;
+  }
+  @media (width >= 80rem) {
+    font-size: 72px;
+    line-height: 76px;
+  }
+}
+
+/* Gallery page title: one word set as a headline (client: 110–120px on desktop) */
+@utility type-gallery-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 68px;
+  line-height: 0.95;
+  @media (width >= 48rem) {
+    font-size: 92px;
+  }
+  @media (width >= 80rem) {
+    font-size: 116px;
+  }
+}
+
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 38px;
+  @media (width >= 48rem) {
+    font-size: 38px;
+    line-height: 44px;
+  }
+  @media (width >= 80rem) {
+    font-size: 46px;
+    line-height: 52px;
+  }
+}
+
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 30px;
+  @media (width >= 48rem) {
+    font-size: 26px;
+    line-height: 32px;
+  }
+}
+
+/* Giant display line (Emily Dumont "Dreamy Days" heading) */
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 48px;
+  line-height: 52px;
+  letter-spacing: -0.01em;
+  @media (width >= 48rem) {
+    font-size: 72px;
+    line-height: 76px;
+  }
+  @media (width >= 80rem) {
+    font-size: 96px;
+    line-height: 100px;
+  }
+}
+
+/* Large italic quote (Cormorant) */
+@utility type-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+  @media (width >= 48rem) {
+    font-size: 30px;
+    line-height: 40px;
+  }
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 26px;
+  @media (width >= 48rem) {
+    font-size: 16px;
+    line-height: 28px;
+  }
+}
+
+@utility type-nav {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 18px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Label / eyebrow: Jost 500, 12px (11px mobile), 0.22em */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 18px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  @media (width >= 48rem) {
+    font-size: 12px;
+  }
+}
+
+/* Italic emphasis phrase inside a headline (light backgrounds) */
+@utility em-blue {
+  font-style: italic;
+  color: var(--color-llama);
+}
+
+/* 1px gold divider, 64px, centred */
+@utility divider-gold {
+  display: block;
+  height: 1px;
+  width: 64px;
+  margin-inline: auto;
+  background-color: var(--color-gold);
+}
+
+/* ---------- Buttons & links ---------- */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 0;
+  padding: 17px 32px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+@utility btn-primary {
+  background-color: var(--color-llama);
+  color: var(--color-ivory);
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-ink);
+  }
+}
+
+/* Ivory button on blue/dark sections: only a subtle scale on hover, contrast never changes */
+@utility btn-light {
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  &:hover,
+  &:focus-visible {
+    transform: scale(1.02);
+  }
+}
+
+/* Text link: gold underline slides in from the left, 300ms */
+@utility link-gold {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background-color: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms ease;
+  }
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+/* In-paragraph link: static gold underline */
+@utility link-inline {
+  color: var(--color-llama);
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-gold);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  &:hover {
+    color: var(--color-ink);
+  }
+}
+
+/* Underlined caps text link (Emily Dumont "Plan your dream day") */
+@utility link-rule {
+  display: inline-block;
+  padding-bottom: 6px;
+  border-bottom: 1px solid currentColor;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 18px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: opacity 250ms ease;
+  &:hover,
+  &:focus-visible {
+    opacity: 0.6;
+  }
+}
+
+/* Underlined caps link whose rule turns gold from the left on hover (300ms) */
+@utility link-rule-gold {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 8px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 18px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background:
+    linear-gradient(var(--color-gold), var(--color-gold)) left bottom / 0 1px no-repeat,
+    linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  transition: background-size 300ms ease;
+  &:hover,
+  &:focus-visible {
+    background-size:
+      100% 1px,
+      100% 1px;
+  }
+}
+
+/* Readable ivory text and logos over photography/video, without changing the layout */
+@utility text-on-film {
+  text-shadow: var(--shadow-film-text);
+}
+
+@utility logo-on-film {
+  filter: drop-shadow(var(--shadow-film-logo));
+}
+
+/* Arch: semicircular top, square bottom */
+@utility arch {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+}
+
+/* 1px gold outline 12px outside an arch (follows the arch radius) */
+@utility arch-outline {
+  outline: 1px solid var(--color-gold);
+  outline-offset: 12px;
+}
+
+/* ---------- Motion ---------- */
+@keyframes bl-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes bl-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bl-rise {
+  from {
+    opacity: 0.15;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bl-cue {
+  0%,
+  100% {
+    transform: translateY(-3px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: bl-marquee var(--marquee-duration, 40s) linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Hero: the film fades up from the dark frame (opacity) and zooms 1 → 1.06 over 12s (transform). */
+@keyframes heroZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+.hero-media > video {
+  transform-origin: center;
+  animation:
+    bl-fade-in 1600ms ease-out both,
+    heroZoom 12s ease-out forwards;
+}
+
+/* Hero text follows the same reveal rule: 400ms from 15% opacity, never fully invisible */
+.hero-rise {
+  animation: bl-rise 400ms ease-out both;
+  animation-delay: var(--rise-delay, 200ms);
+}
+
+.scroll-cue {
+  display: inline-block;
+  animation: bl-cue 2.4s ease-in-out infinite;
+}
+
+/* Scroll reveals: hidden only once the client script has started */
+/* Every reveal is 400ms and starts at 15% opacity, so content always reads as present. */
+[data-reveal] {
+  transition:
+    opacity 400ms ease-out,
+    transform 400ms ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-ready [data-reveal]:not([data-shown]) {
+  opacity: 0.15;
+  transform: translateY(24px);
+}
+/* Image frames don't move; only the image inside settles */
+.reveal-ready [data-reveal="image"]:not([data-shown]) {
+  transform: none;
+}
+.reveal-ready [data-reveal="arch"]:not([data-shown]) {
+  transform: translateY(32px);
+}
+/* Gold divider draws in from 0 to 64px */
+[data-reveal="line"] {
+  transition: width 400ms ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-ready [data-reveal="line"]:not([data-shown]) {
+  opacity: 1;
+  transform: none;
+  width: 0;
+}
+
+/* Soft zoom inside image frames: 105% → 100% over 400ms */
+.ph-inner {
+  transition: transform 400ms ease-out;
+}
+.reveal-ready [data-reveal]:not([data-shown]) .ph-inner,
+.reveal-ready [data-reveal]:not([data-shown]).ph-zoom-host .ph-inner {
+  transform: scale(1.05);
+}
+
+/* Accordion rows (services): height animates via grid rows */
+.acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 350ms ease;
+}
+.acc-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.acc-icon {
+  transition: transform 300ms ease;
+}
+[aria-expanded="true"] .acc-icon {
+  transform: rotate(45deg);
+}
+
+/* Polaroid frames */
+.polaroid {
+  background-color: var(--color-paper);
+  padding: 14px 14px 40px;
+  box-shadow: var(--shadow-polaroid);
+  transform: rotate(var(--tilt, 0deg));
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease;
+}
+.polaroid:hover,
+.polaroid:focus-within {
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow: var(--shadow-polaroid-lift);
+}
+/* Raise a hovered polaroid above its neighbours (slots carry inline z-index) */
+.polaroid-slot:hover,
+.polaroid-slot:focus-within {
+  z-index: 20 !important;
+}
+
+/* Wedding Planning page: photos settle 105% → 100% over 1200ms, zoom to 104% on hover (400ms);
+   the hero portrait zooms 100% → 106% once over 12s. */
+.wp-page .ph-inner {
+  transition: transform 1200ms ease-out;
+}
+.wp-page [data-photo]:hover .ph-inner {
+  transform: scale(1.04);
+  transition-duration: 400ms;
+}
+.wp-hero-zoom {
+  transform-origin: center;
+  animation: heroZoom 12s ease-out forwards;
+}
+
+/* Rotating line (Wedding Planning image pair): each line fades in with a small rise, 600ms */
+@keyframes wp-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.wp-line {
+  animation: wp-line-in 600ms ease-out both;
+}
+
+/* Our Team hero: the photo settles 105% → 100% on load and the card rises into its overlap */
+@keyframes team-settle {
+  from {
+    transform: scale(1.05);
+  }
+}
+.team-hero-photo:not(:hover) .ph-inner,
+.settle-on-load:not(:hover) .ph-inner {
+  animation: team-settle 1200ms ease-out both;
+}
+@keyframes team-card-rise {
+  from {
+    opacity: 0.15;
+    transform: translateY(24px);
+  }
+}
+.team-card-rise {
+  animation: team-card-rise 400ms ease-out both;
+}
+/* Gallery lightbox: fades in over 250ms */
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+}
+.lightbox {
+  animation: lightbox-in 250ms ease-out both;
+}
+/* Tall tap target, underline hugging the words */
+.team-link:hover .link-gold::after,
+.team-link:focus-visible .link-gold::after {
+  transform: scaleX(1);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .hero-media > video,
+  .scroll-cue {
+    animation: none;
+  }
+  .hero-rise {
+    animation: none;
+    opacity: 1;
+  }
+  .reveal-ready [data-reveal]:not([data-shown]) {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-ready [data-reveal="line"]:not([data-shown]) {
+    width: 64px;
+  }
+  .reveal-ready [data-reveal]:not([data-shown]) .ph-inner,
+  .ph-inner,
+  .polaroid,
+  .acc-panel,
+  [data-reveal] {
+    transition: none;
+    transform: none;
+  }
+  .polaroid {
+    transform: rotate(var(--tilt, 0deg));
+  }
+  [data-parallax] {
+    transform: none !important;
+  }
+  .wp-hero-zoom,
+  .wp-line,
+  .team-hero-photo .ph-inner,
+  .settle-on-load .ph-inner,
+  .lightbox,
+  .team-card-rise {
+    animation: none;
+  }
+  .wp-page .ph-inner,
+  .wp-page [data-photo]:hover .ph-inner {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Outlined arrow button (Alison Mae "Inquire →"): hairline box that fills warm dark on hover */
+@utility btn-outline {
+  border: 1px solid var(--color-ink);
+  background-color: transparent;
+  color: var(--color-ink);
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-ink);
+    color: var(--color-ivory);
+  }
+}
