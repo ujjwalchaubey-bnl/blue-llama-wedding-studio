@@ -828,9 +828,9 @@
 .pub-press-name:hover { text-decoration-color: var(--gold); }
 .compact-family { padding-block: 32px; }
 .compact-family > section:last-child > div > div { border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
-.pub-spotlight { padding: 64px 0 0; }
+.pub-spotlight { padding: 64px 0; }
 .pub-spotlight .editorial-split { max-width: 1080px; }
-.pub-spotlight-photo { max-height: 600px; margin-bottom: -56px; }
+.pub-spotlight-photo { max-height: 600px; }
 @media (width < 64rem) { .editorial-split { gap: 40px; } }
 @media (width < 48rem) {
  .editorial-split { grid-template-columns: minmax(0,1fr); gap: 40px; }
