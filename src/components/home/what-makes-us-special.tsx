@@ -60,8 +60,8 @@ export function WhatMakesUsSpecial() {
             Meet Our Team
           </a>
 
-          <p data-reveal style={delay(360)} className="eyebrow mt-10 text-ink">
-            {"\n"}
+          <p data-reveal style={delay(360)} className="mt-10 max-w-[420px] font-display text-[24px] italic leading-[32px] text-ink md:text-[26px] md:leading-[34px]">
+            Every tradition has its own rhythm. We learn yours.
           </p>
           <ul data-reveal style={delay(480)} className="mt-6 space-y-3" aria-label="Cultures we have planned for">
             {CULTURES.map((culture) => (

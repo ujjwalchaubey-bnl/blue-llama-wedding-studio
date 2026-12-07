@@ -8,7 +8,7 @@ import { SiteFooter } from "@/components/home/site-footer";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const TITLE = "FAQ | Blue Llama Events";
-const DESCRIPTION = "Questions about Blue Llama Events, wedding and event planning, coordination, and free initial consultations.";
+const DESCRIPTION = "Take the stress out of event planning and let our team create a truly unique experience for you. With our expertise and attention to detail, we'll handle everything from start to finish, ensuring a seamless and unforgettable event. Trust us to bring your vision to life while you sit back and enjoy a stress-free planning process.";
 export const Route = createFileRoute("/faq")({
   head: () => ({ meta: [{ title: TITLE }, { name: "description", content: DESCRIPTION }, { property: "og:title", content: TITLE }, { property: "og:description", content: DESCRIPTION }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: FaqPage,

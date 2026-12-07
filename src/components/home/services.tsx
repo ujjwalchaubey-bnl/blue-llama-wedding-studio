@@ -9,19 +9,19 @@ import { PATHS } from "./site-links";
 const ROWS = [
   {
     title: "Unforgettable Weddings",
-    text: "Whether you’re looking for full-service wedding planning or expert coordination leading up to the big day, our team is here to ensure your wedding is thoughtfully planned, beautifully executed, and completely stress-free.",
+    text: "Full and partial planning for weddings of every size and tradition.",
     link: "Wedding Planning",
     href: PATHS.weddingPlanning,
   },
   {
     title: "Milestones & Celebrations",
-    text: "Whether you’re hosting a corporate function, book launch, or celebratory party, our team ensures every detail is thoughtfully planned, expertly managed, and seamlessly executed.",
+    text: "Birthdays, anniversaries, showers and the days worth dressing up for.",
     link: "Corporate & Social Event Planning",
     href: PATHS.corporateSocial,
   },
   {
     title: "Corporate Events & Parties",
-    text: "Remember that an “occasion” can speak to any number of different events including conferences, product launches and fashion shows. Show your staff how much you appreciate them.",
+    text: "Galas, launches and holiday parties your team will actually want to attend.",
     link: "Corporate & Social Event Planning",
     href: PATHS.corporateSocial,
   },

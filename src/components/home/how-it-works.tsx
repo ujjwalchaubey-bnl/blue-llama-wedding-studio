@@ -4,9 +4,30 @@ import { Placeholder } from "./placeholder";
 import { PATHS } from "./site-links";
 
 const STEPS = [
-  { n: "One", photo: PHOTOS.stepConsultation, bw: true, position: "50% 50%", title: "Tell us your dream." },
-  { n: "Two", photo: PHOTOS.stepDesign, bw: false, position: "35% 50%", title: "Watch it take shape." },
-  { n: "Three", photo: PHOTOS.stepDress, bw: false, position: "50% 50%", title: "Enjoy every moment." },
+  {
+    n: "One",
+    photo: PHOTOS.stepConsultation,
+    bw: true,
+    position: "50% 50%",
+    title: "Tell us your dream.",
+    text: "Meet us at our office just off Monument Circle, or talk by phone. The first consultation is free.",
+  },
+  {
+    n: "Two",
+    photo: PHOTOS.stepDesign,
+    bw: false,
+    position: "35% 50%",
+    title: "Watch it take shape.",
+    text: "Design is at our foundation. We offer 3D event design so you can see your vision before the day.",
+  },
+  {
+    n: "Three",
+    photo: PHOTOS.stepDress,
+    bw: false,
+    position: "50% 50%",
+    title: "Enjoy every moment.",
+    text: "We only book one event per day, so your date gets our full attention.",
+  },
 ] as const;
 
 /**
@@ -48,6 +69,9 @@ export function HowItWorks() {
                 <h3 data-reveal style={delay(step + 240)} className="type-h3 mt-8 max-w-[14ch] md:mt-10">
                   {s.title}
                 </h3>
+                <p data-reveal style={delay(step + 360)} className="type-body mt-4 max-w-[30ch]">
+                  {s.text}
+                </p>
               </li>
             );
           })}

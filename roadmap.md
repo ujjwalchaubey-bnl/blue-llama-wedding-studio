@@ -1,5 +1,12 @@
 # Blue Llama Events — current work
 
+## Current request
+- [x] Correct the three homepage services-row paragraphs.
+- [x] Add the three missing full How It Works step texts.
+- [x] Place Jean’s culture caption in What Makes Us Special.
+- [x] Restore the frozen page titles and meta descriptions.
+- [x] Verify only the requested changes and publish.
+
 ## Completed for this request
 - [x] Publications: original content, three features, spotlight and six-photo ribbon.
 - [x] Wedding Planner Indianapolis: original copy, linked paragraphs, two page photos and cultures.
