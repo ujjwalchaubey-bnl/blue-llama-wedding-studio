@@ -1,6 +1,38 @@
 import { PHOTOS } from "@/components/home/photos";
 import { Placeholder } from "@/components/home/placeholder";
 import { DRAFT_SUBLINE } from "./content";
+
 export function IndianapolisHero() {
-  return <section data-testid="indy-s1" className="indy-hero bg-ivory"><div className="container-bl"><div className="text-center"><h1 className="indy-title font-display">Wedding Planners<br />Indianapolis &amp; Chicago</h1><h2 className="mx-auto mt-5 max-w-[800px] font-display text-[28px] leading-tight md:text-[32px]">Complete Wedding Planning In Indianapolis, Surrounding Areas And Chicago.</h2><p className="type-body mt-4 italic">{DRAFT_SUBLINE}</p></div><div className="indy-pair relative mt-10 grid grid-cols-2"><Placeholder photo={PHOTOS.galleryReception} label="Wedding reception" eager reveal={false} className="new-photo-load" /><Placeholder photo={PHOTOS.doorWedding} label="Wedding couple" reveal={false} className="indy-pair-portrait new-photo-load" /><p className="eyebrow absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap bg-ivory px-5 py-4">Indianapolis · Chicago</p></div></div></section>;
+  return (
+    <section data-testid="indy-s1" className="indy-hero bg-ivory">
+      <div className="container-bl">
+        <div className="indy-hero-copy text-center">
+          <h1 className="indy-title font-display">
+            Wedding Planners
+            <br />
+            Indianapolis &amp; Chicago
+          </h1>
+          <h2 className="indy-subtitle mx-auto mt-4 font-display">
+            Complete Wedding Planning In Indianapolis, Surrounding Areas And Chicago.
+          </h2>
+          <p className="indy-intro type-body mt-3 italic">{DRAFT_SUBLINE}</p>
+        </div>
+        <div className="indy-pair mt-8 grid">
+          <Placeholder
+            photo={PHOTOS.galleryReception}
+            label="Wedding reception"
+            eager
+            reveal={false}
+            className="new-photo-load"
+          />
+          <Placeholder
+            photo={PHOTOS.doorWedding}
+            label="Wedding couple"
+            reveal={false}
+            className="new-photo-load"
+          />
+        </div>
+      </div>
+    </section>
+  );
 }

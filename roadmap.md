@@ -8,7 +8,11 @@
 - [x] Gallery: remove the closing invitation.
 - [x] Desktop and phone checks, all-photo loading check and 32 passing tests.
 - [x] Source comparison and section review delivered.
-- [x] Publishing requested for the completed pages; deployment completion is not yet confirmed.
+- [x] Completed pages published.
+- [x] Indianapolis opening: balanced typography, aligned photos and no overlapping label.
+- [x] Indianapolis cultures: moving banner removed; six culture names retained as a static list.
+- [x] Corporate Events & Private Parties: cleaner two-column opening with one photo and a clear booking action.
+- [x] Desktop and phone checks passed for both revised openings.
 
 ## Waiting on Jean
 - Final photos and real testimonials.
