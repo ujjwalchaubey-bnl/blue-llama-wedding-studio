@@ -17,7 +17,7 @@ function GalleryPage() {
   const category = FILTERS.find(f => f === search.category) ?? "Everything";
   const photos = filterPortfolio(category);
   return <div className="portfolio-page"><PortfolioHeader /><LightboxProvider key={category} photos={photos}><main>
-    <section className="portfolio-intro"><div className="portfolio-container"><p className="portfolio-eyebrow"><span />Portfolio · {PORTFOLIO.length} photographs</p><h1>Every celebration we have been trusted with.</h1></div></section>
+     <section className="portfolio-intro"><div className="portfolio-container"><p className="portfolio-eyebrow"><span />{"\n"}</p><h1>Every celebration we have been trusted with.</h1></div></section>
     <section className="portfolio-container portfolio-collection"><div role="group" aria-label="Photograph categories" className="portfolio-filters">{FILTERS.map(f => <button key={f} type="button" aria-pressed={f === category} onClick={() => navigate({ to: ".", search: f === "Everything" ? {} : { category: f }, replace: true, resetScroll: false })}>{f}</button>)}</div><PortfolioGrid photos={photos} /></section>
     </main></LightboxProvider><PortfolioFooter /></div>;
 }
