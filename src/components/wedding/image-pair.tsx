@@ -39,7 +39,7 @@ export function ImagePair() {
           <div className="mt-12 flex flex-1 items-center gap-6 md:mt-6">
             <span className="hidden h-px flex-1 bg-ink/35 lg:block" aria-hidden="true" />
             <div className="w-full flex-none lg:w-[420px]">
-              <RotatingLines label="the Blue Llama way" lines={ROTATING_LINES} interval={ROTATING_LINES_INTERVAL_MS} />
+              <RotatingLines label="The Blue Llama way" lines={ROTATING_LINES} interval={ROTATING_LINES_INTERVAL_MS} />
             </div>
             <span className="hidden h-px flex-1 bg-ink/35 lg:block" aria-hidden="true" />
           </div>
