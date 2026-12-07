@@ -54,3 +54,5 @@ use the editor.
 - Services of one family render through one shared block component (`ServiceBlock` on the Corporate page), never a separate layout file per service. Why: the client wants a family to read as one repeated design.
 - Content Jean has not supplied is left out, not boxed: team members are `PENDING.members` entries (empty until she names people) on one shared card; made-up prototype samples are marked as such in the page's `content.ts`. Why: the client wants no placeholder boxes, and samples must never be mistaken for real facts.
 - On-load animations are CSS keyframes on the element, not `data-reveal`. Why: `useScrollReveal` shows on-screen elements at once.
+- The approved demo gallery is isolated under `.portfolio-page`, with its own section files and palette/type overrides; other pages keep their existing design. Why: a page-specific exact-match request must not restyle the entire website.
+- The demo's fixed photo collection and categories live in `portfolio-content.ts`; category selection stays in the URL and all visible tiles share one LightboxProvider. Why: filters survive reload and the viewer follows the selected collection.

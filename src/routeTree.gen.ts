@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CopyOfWeddingPlannerIndianapolisRouteImport } from './routes/copy-of-wedding-planner-indianapolis'
 import { Route as CorporateSocialEventsRouteImport } from './routes/corporate-social-events'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as OurgalleryRouteImport } from './routes/ourgallery'
 import { Route as WeddingPlannerIndianapolisAndChicagoRouteImport } from './routes/wedding-planner-indianapolis-and-chicago'
 import { Route as WeddingPlanningRouteImport } from './routes/wedding-planning'
@@ -38,6 +39,11 @@ const CorporateSocialEventsRoute = CorporateSocialEventsRouteImport.update({
   path: '/corporate-social-events',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OurgalleryRoute = OurgalleryRouteImport.update({
   id: '/ourgallery',
   path: '/ourgallery',
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/copy-of-wedding-planner-indianapolis': typeof CopyOfWeddingPlannerIndianapolisRoute
   '/corporate-social-events': typeof CorporateSocialEventsRoute
+  '/faq': typeof FaqRoute
   '/ourgallery': typeof OurgalleryRoute
   '/wedding-planner-indianapolis-and-chicago': typeof WeddingPlannerIndianapolisAndChicagoRoute
   '/wedding-planning': typeof WeddingPlanningRoute
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/copy-of-wedding-planner-indianapolis': typeof CopyOfWeddingPlannerIndianapolisRoute
   '/corporate-social-events': typeof CorporateSocialEventsRoute
+  '/faq': typeof FaqRoute
   '/ourgallery': typeof OurgalleryRoute
   '/wedding-planner-indianapolis-and-chicago': typeof WeddingPlannerIndianapolisAndChicagoRoute
   '/wedding-planning': typeof WeddingPlanningRoute
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/copy-of-wedding-planner-indianapolis': typeof CopyOfWeddingPlannerIndianapolisRoute
   '/corporate-social-events': typeof CorporateSocialEventsRoute
+  '/faq': typeof FaqRoute
   '/ourgallery': typeof OurgalleryRoute
   '/wedding-planner-indianapolis-and-chicago': typeof WeddingPlannerIndianapolisAndChicagoRoute
   '/wedding-planning': typeof WeddingPlanningRoute
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/copy-of-wedding-planner-indianapolis'
     | '/corporate-social-events'
+    | '/faq'
     | '/ourgallery'
     | '/wedding-planner-indianapolis-and-chicago'
     | '/wedding-planning'
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/copy-of-wedding-planner-indianapolis'
     | '/corporate-social-events'
+    | '/faq'
     | '/ourgallery'
     | '/wedding-planner-indianapolis-and-chicago'
     | '/wedding-planning'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/copy-of-wedding-planner-indianapolis'
     | '/corporate-social-events'
+    | '/faq'
     | '/ourgallery'
     | '/wedding-planner-indianapolis-and-chicago'
     | '/wedding-planning'
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   CopyOfWeddingPlannerIndianapolisRoute: typeof CopyOfWeddingPlannerIndianapolisRoute
   CorporateSocialEventsRoute: typeof CorporateSocialEventsRoute
+  FaqRoute: typeof FaqRoute
   OurgalleryRoute: typeof OurgalleryRoute
   WeddingPlannerIndianapolisAndChicagoRoute: typeof WeddingPlannerIndianapolisAndChicagoRoute
   WeddingPlanningRoute: typeof WeddingPlanningRoute
@@ -153,6 +166,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CorporateSocialEventsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ourgallery': {
       id: '/ourgallery'
       path: '/ourgallery'
@@ -182,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   CopyOfWeddingPlannerIndianapolisRoute: CopyOfWeddingPlannerIndianapolisRoute,
   CorporateSocialEventsRoute: CorporateSocialEventsRoute,
+  FaqRoute: FaqRoute,
   OurgalleryRoute: OurgalleryRoute,
   WeddingPlannerIndianapolisAndChicagoRoute:
     WeddingPlannerIndianapolisAndChicagoRoute,

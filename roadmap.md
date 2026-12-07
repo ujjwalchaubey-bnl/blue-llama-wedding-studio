@@ -60,10 +60,14 @@
 - Team members: how many, plus a photo, name, role and short bio for each
 - [x] Gallery page (/ourgallery): six sections, lightbox, 21 of Jean's gallery photos
 
-## Waiting on Jean for the Gallery
-- Names for the three featured galleries (or the name line stays hidden)
-- Approval of the draft lines: "Gallery", "Imagine yours here", "Gallery Highlights", "Featured Galleries", "View the Gallery"
-- Categories per photo, only if she wants filters later
+## Four remaining pages (2026-12-07)
+- [x] FAQ: ten Q&As, shared accordion, photo weaving, sticky booking button and size/interaction checks; available in preview
+- [ ] Publications: references, exact three features and six photos, checks, publish and report
+- [ ] Wedding Planner Indianapolis: exact SEO copy and photos, reference layouts, checks, publish and report
+- [ ] Corporate Events & Private Parties: page-specific copy, twelve photos, shared service system and lightbox, checks, publish and report
+- [x] FAQ source comparison: preserve explicit corrections; other differences are punctuation/spacing only
+- [ ] Combined-source comparison for remaining pages waits until those pages are resumed
 
-- [x] Gallery /ourgallery: rebuild hero, 20-photo mosaic (two blocks), larger featured cards with sample titles, S4 extra photo; publish
-- [x] About /about: fill the bracketed placeholders (Jean headline etc.) with what Jean's live /about page actually says
+## Gallery replacement — highest priority (2026-12-07)
+- [x] Replace /ourgallery top to bottom with the client’s own demo at https://bluellamaevents.lovable.app/gallery; 153 photos, five filters, viewer, header/footer and phone menu checked
+- Remaining three new pages are paused while the gallery is prioritized; FAQ is in preview, not published yet.
