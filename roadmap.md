@@ -8,7 +8,7 @@
 - [x] Gallery: remove the closing invitation.
 - [x] Desktop and phone checks, all-photo loading check and 32 passing tests.
 - [x] Source comparison and section review delivered.
-- [ ] Publish completed pages (requested in the supplied brief).
+- [x] Publishing requested for the completed pages; deployment completion is not yet confirmed.
 
 ## Waiting on Jean
 - Final photos and real testimonials.
