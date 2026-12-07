@@ -12,11 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CopyOfWeddingPlannerIndianapolisRouteImport } from './routes/copy-of-wedding-planner-indianapolis'
+import { Route as CorporateEventsPrivatePartiesRouteImport } from './routes/corporate-events-private-parties'
 import { Route as CorporateSocialEventsRouteImport } from './routes/corporate-social-events'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as OurgalleryRouteImport } from './routes/ourgallery'
+import { Route as PublicationsRouteImport } from './routes/publications'
 import { Route as WeddingPlannerIndianapolisAndChicagoRouteImport } from './routes/wedding-planner-indianapolis-and-chicago'
 import { Route as WeddingPlanningRouteImport } from './routes/wedding-planning'
+import { Route as WeddingplannerindianapolisRouteImport } from './routes/weddingplannerindianapolis'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,6 +37,12 @@ const CopyOfWeddingPlannerIndianapolisRoute =
     path: '/copy-of-wedding-planner-indianapolis',
     getParentRoute: () => rootRouteImport,
   } as any)
+const CorporateEventsPrivatePartiesRoute =
+  CorporateEventsPrivatePartiesRouteImport.update({
+    id: '/corporate-events-private-parties',
+    path: '/corporate-events-private-parties',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CorporateSocialEventsRoute = CorporateSocialEventsRouteImport.update({
   id: '/corporate-social-events',
   path: '/corporate-social-events',
@@ -49,6 +58,11 @@ const OurgalleryRoute = OurgalleryRouteImport.update({
   path: '/ourgallery',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PublicationsRoute = PublicationsRouteImport.update({
+  id: '/publications',
+  path: '/publications',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WeddingPlannerIndianapolisAndChicagoRoute =
   WeddingPlannerIndianapolisAndChicagoRouteImport.update({
     id: '/wedding-planner-indianapolis-and-chicago',
@@ -60,37 +74,52 @@ const WeddingPlanningRoute = WeddingPlanningRouteImport.update({
   path: '/wedding-planning',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WeddingplannerindianapolisRoute =
+  WeddingplannerindianapolisRouteImport.update({
+    id: '/weddingplannerindianapolis',
+    path: '/weddingplannerindianapolis',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/copy-of-wedding-planner-indianapolis': typeof CopyOfWeddingPlannerIndianapolisRoute
+  '/corporate-events-private-parties': typeof CorporateEventsPrivatePartiesRoute
   '/corporate-social-events': typeof CorporateSocialEventsRoute
   '/faq': typeof FaqRoute
   '/ourgallery': typeof OurgalleryRoute
+  '/publications': typeof PublicationsRoute
   '/wedding-planner-indianapolis-and-chicago': typeof WeddingPlannerIndianapolisAndChicagoRoute
   '/wedding-planning': typeof WeddingPlanningRoute
+  '/weddingplannerindianapolis': typeof WeddingplannerindianapolisRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/copy-of-wedding-planner-indianapolis': typeof CopyOfWeddingPlannerIndianapolisRoute
+  '/corporate-events-private-parties': typeof CorporateEventsPrivatePartiesRoute
   '/corporate-social-events': typeof CorporateSocialEventsRoute
   '/faq': typeof FaqRoute
   '/ourgallery': typeof OurgalleryRoute
+  '/publications': typeof PublicationsRoute
   '/wedding-planner-indianapolis-and-chicago': typeof WeddingPlannerIndianapolisAndChicagoRoute
   '/wedding-planning': typeof WeddingPlanningRoute
+  '/weddingplannerindianapolis': typeof WeddingplannerindianapolisRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/copy-of-wedding-planner-indianapolis': typeof CopyOfWeddingPlannerIndianapolisRoute
+  '/corporate-events-private-parties': typeof CorporateEventsPrivatePartiesRoute
   '/corporate-social-events': typeof CorporateSocialEventsRoute
   '/faq': typeof FaqRoute
   '/ourgallery': typeof OurgalleryRoute
+  '/publications': typeof PublicationsRoute
   '/wedding-planner-indianapolis-and-chicago': typeof WeddingPlannerIndianapolisAndChicagoRoute
   '/wedding-planning': typeof WeddingPlanningRoute
+  '/weddingplannerindianapolis': typeof WeddingplannerindianapolisRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -98,42 +127,54 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/copy-of-wedding-planner-indianapolis'
+    | '/corporate-events-private-parties'
     | '/corporate-social-events'
     | '/faq'
     | '/ourgallery'
+    | '/publications'
     | '/wedding-planner-indianapolis-and-chicago'
     | '/wedding-planning'
+    | '/weddingplannerindianapolis'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/copy-of-wedding-planner-indianapolis'
+    | '/corporate-events-private-parties'
     | '/corporate-social-events'
     | '/faq'
     | '/ourgallery'
+    | '/publications'
     | '/wedding-planner-indianapolis-and-chicago'
     | '/wedding-planning'
+    | '/weddingplannerindianapolis'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/copy-of-wedding-planner-indianapolis'
+    | '/corporate-events-private-parties'
     | '/corporate-social-events'
     | '/faq'
     | '/ourgallery'
+    | '/publications'
     | '/wedding-planner-indianapolis-and-chicago'
     | '/wedding-planning'
+    | '/weddingplannerindianapolis'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   CopyOfWeddingPlannerIndianapolisRoute: typeof CopyOfWeddingPlannerIndianapolisRoute
+  CorporateEventsPrivatePartiesRoute: typeof CorporateEventsPrivatePartiesRoute
   CorporateSocialEventsRoute: typeof CorporateSocialEventsRoute
   FaqRoute: typeof FaqRoute
   OurgalleryRoute: typeof OurgalleryRoute
+  PublicationsRoute: typeof PublicationsRoute
   WeddingPlannerIndianapolisAndChicagoRoute: typeof WeddingPlannerIndianapolisAndChicagoRoute
   WeddingPlanningRoute: typeof WeddingPlanningRoute
+  WeddingplannerindianapolisRoute: typeof WeddingplannerindianapolisRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -159,6 +200,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CopyOfWeddingPlannerIndianapolisRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/corporate-events-private-parties': {
+      id: '/corporate-events-private-parties'
+      path: '/corporate-events-private-parties'
+      fullPath: '/corporate-events-private-parties'
+      preLoaderRoute: typeof CorporateEventsPrivatePartiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/corporate-social-events': {
       id: '/corporate-social-events'
       path: '/corporate-social-events'
@@ -180,6 +228,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OurgalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/publications': {
+      id: '/publications'
+      path: '/publications'
+      fullPath: '/publications'
+      preLoaderRoute: typeof PublicationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/wedding-planner-indianapolis-and-chicago': {
       id: '/wedding-planner-indianapolis-and-chicago'
       path: '/wedding-planner-indianapolis-and-chicago'
@@ -194,6 +249,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WeddingPlanningRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/weddingplannerindianapolis': {
+      id: '/weddingplannerindianapolis'
+      path: '/weddingplannerindianapolis'
+      fullPath: '/weddingplannerindianapolis'
+      preLoaderRoute: typeof WeddingplannerindianapolisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -201,12 +263,15 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   CopyOfWeddingPlannerIndianapolisRoute: CopyOfWeddingPlannerIndianapolisRoute,
+  CorporateEventsPrivatePartiesRoute: CorporateEventsPrivatePartiesRoute,
   CorporateSocialEventsRoute: CorporateSocialEventsRoute,
   FaqRoute: FaqRoute,
   OurgalleryRoute: OurgalleryRoute,
+  PublicationsRoute: PublicationsRoute,
   WeddingPlannerIndianapolisAndChicagoRoute:
     WeddingPlannerIndianapolisAndChicagoRoute,
   WeddingPlanningRoute: WeddingPlanningRoute,
+  WeddingplannerindianapolisRoute: WeddingplannerindianapolisRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

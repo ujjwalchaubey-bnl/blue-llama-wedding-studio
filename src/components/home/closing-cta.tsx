@@ -8,7 +8,7 @@ import { PATHS } from "./site-links";
  * centred stack — small italic line, oversized caps headline (italic second part), one short
  * line and the booking button.
  */
-export function ClosingCta() {
+export function ClosingCta({ bookingHref = PATHS.bookOnline }: { bookingHref?: string }) {
   return (
     <section
       aria-labelledby="closing-title"
@@ -36,7 +36,7 @@ export function ClosingCta() {
           Free consultation, at our office or by phone. One event per day.
         </p>
         <div data-reveal style={delay(240)} className="mt-10">
-          <a href={PATHS.bookOnline} className="btn btn-light">
+          <a href={bookingHref} className="btn btn-light">
             Book a Consultation
           </a>
         </div>

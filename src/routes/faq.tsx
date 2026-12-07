@@ -1,11 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FaqHero } from "@/components/faq/faq-hero";
 import { PlanningQuestions } from "@/components/faq/planning-questions";
-import { PhotoBreak } from "@/components/faq/photo-break";
 import { PracticalQuestions } from "@/components/faq/practical-questions";
 import { QuestionBand } from "@/components/faq/question-band";
-import { StickyConsultation } from "@/components/faq/sticky-consultation";
-import { ClosingCta } from "@/components/home/closing-cta";
 import { SiteHeader } from "@/components/home/site-header";
 import { SiteFooter } from "@/components/home/site-footer";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
@@ -18,5 +15,5 @@ export const Route = createFileRoute("/faq")({
 });
 function FaqPage() {
   useScrollReveal();
-  return <div className="wp-page faq-page"><SiteHeader overFilm={false} /><main><FaqHero /><PlanningQuestions /><PhotoBreak /><PracticalQuestions /><QuestionBand /><div data-testid="faq-s6"><ClosingCta /></div></main><StickyConsultation /><SiteFooter /></div>;
+  return <div className="wp-page faq-page"><SiteHeader overFilm={false} /><main><FaqHero /><PlanningQuestions /><PracticalQuestions /><QuestionBand /></main><SiteFooter showRecentWork={false} /></div>;
 }

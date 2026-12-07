@@ -34,7 +34,7 @@ const RECENT = [
 const small = "font-sans text-[13px] leading-[24px] text-ivory";
 const linkCls = `link-gold ${small} hover:text-ivory`;
 
-export function SiteFooter() {
+export function SiteFooter({ showRecentWork = true }: { showRecentWork?: boolean }) {
   return (
     <>
       {/* Repeating-name band (Alison Mae): same dark as the footer, so band + footer read as one block */}
@@ -124,7 +124,7 @@ export function SiteFooter() {
           <span className="h-px flex-1 bg-ivory/60" aria-hidden="true" />
         </div>
 
-        <ul aria-label="Recent work" className="mt-10 grid grid-cols-3 gap-2 md:mt-14 md:grid-cols-6 md:gap-5">
+        {showRecentWork && <ul aria-label="Recent work" className="mt-10 grid grid-cols-3 gap-2 md:mt-14 md:grid-cols-6 md:gap-5">
           {RECENT.map((r, i) => (
             <li key={r.photo.src}>
               <a href={PATHS.gallery} aria-label={`Recent work ${i + 1}: ${r.photo.alt}`} className="block">
@@ -139,7 +139,7 @@ export function SiteFooter() {
               </a>
             </li>
           ))}
-        </ul>
+        </ul>}
         <div className="h-10 md:h-14" aria-hidden="true" />
       </footer>
     </>

@@ -1,9 +1,6 @@
 import logo from "@/assets/brand/blue-llama-logo-light.png.asset.json";
 import { PATHS } from "@/components/home/site-links";
 import { PORTFOLIO_LINKS } from "./portfolio-header";
-export function PortfolioClosing() {
-  return <section className="portfolio-closing"><h2>Your day belongs in here too.</h2><a className="portfolio-button" href={PATHS.bookOnline}>Book a consultation</a></section>;
-}
 export function PortfolioFooter() {
   return <footer className="portfolio-footer"><div className="portfolio-container">
     <div className="portfolio-footer-grid"><div><img src={logo.url} alt="Blue Llama Events logo" width="900" height="448" /><p className="portfolio-footer-tagline">Make it memorable. Make it meaningful.</p><p>Event planning and design based in Indianapolis, Indiana, serving Indiana, Chicago, Cincinnati, Louisville — and anywhere you are.</p></div>

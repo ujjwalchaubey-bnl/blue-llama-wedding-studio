@@ -16,6 +16,9 @@ export const PATHS = {
   sitemap: "/sitemap",
 } as const;
 
+// Booking remains on Jean’s original website until the booking page is supplied.
+export const LIVE_BOOKING_URL = "https://www.bluellama.events/book-online";
+
 export const NAV_ITEMS = [
   { label: "Home", href: PATHS.home },
   { label: "Wedding Planning", href: PATHS.weddingPlanning },
