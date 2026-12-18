@@ -1,4 +1,4 @@
-// Jean’s ten FAQ entries, in original order. Only Q6 punctuation and A10 typo are corrected.
+// Jean’s FAQ entries, in original order (question 7 removed at her request; ids keep the original numbering). Only Q6 punctuation and A10 typo are corrected.
 export const QUESTIONS = [
   {
     "id": 1,
@@ -44,13 +44,6 @@ export const QUESTIONS = [
     ]
   },
   {
-    "id": 7,
-    "question": "How many clients do you have each day?",
-    "paragraphs": [
-      "We only book one event per day so that we can make sure you have our team's full attention"
-    ]
-  },
-  {
     "id": 8,
     "question": "Do you have free initial consultations?",
     "paragraphs": [
@@ -72,4 +65,4 @@ export const QUESTIONS = [
     ]
   }
 ] as const;
-export const BOOK_LABEL = "Book a Consultation Today!";
+export const BOOK_LABEL = "Inquire";

@@ -163,10 +163,10 @@ export function SiteHeader({ overFilm = true }: { overFilm?: boolean }) {
                 className={cn("-mx-1 hidden transition-colors duration-[250ms] xl:flex", light ? "text-on-film text-ivory" : "text-ink")}
               />
               <a href={PATHS.bookOnline} className="btn btn-primary hidden min-h-10 px-6 py-3.5 2xl:inline-flex">
-                Schedule a Consultation
+                Inquire
               </a>
               <a href={PATHS.bookOnline} className="btn btn-primary min-h-10 px-5 py-3 2xl:hidden">
-                Schedule
+                Inquire
               </a>
               <button
                 type="button"
@@ -237,7 +237,7 @@ export function SiteHeader({ overFilm = true }: { overFilm?: boolean }) {
           </ul>
           <SocialIcons className="-ml-2 mt-8 text-ivory" iconClassName="size-5" />
           <a href={PATHS.bookOnline} className="btn btn-light mt-8 w-full sm:w-auto">
-            Schedule a Consultation
+            Inquire
           </a>
         </nav>
       </div>

@@ -33,11 +33,11 @@ export function ClosingCta({ bookingHref = PATHS.bookOnline }: { bookingHref?: s
           </span>
         </h2>
         <p data-reveal style={delay(120)} className="text-on-film type-body mx-auto mt-8 max-w-[46ch] text-ivory">
-          Free consultation, at our office or by phone. One event per day.
+          Free consultation, at our office or by phone.
         </p>
         <div data-reveal style={delay(240)} className="mt-10">
           <a href={bookingHref} className="btn btn-light">
-            Book a Consultation
+            Inquire
           </a>
         </div>
       </div>

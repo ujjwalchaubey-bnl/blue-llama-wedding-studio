@@ -1,147 +1,136 @@
-import logoLight from "@/assets/brand/blue-llama-logo-light.png.asset.json";
-import { Marquee } from "./marquee";
-import { PHOTOS } from "./photos";
-import { Placeholder } from "./placeholder";
+import logoDark from "@/assets/brand/blue-llama-logo-dark.png.asset.json";
 import { PATHS } from "./site-links";
 import { SocialIcons } from "./social-icons";
 
+// Two sub-columns of seven. "Contact" opens the booking page: there is no separate contact page.
 const LINKS = [
   { label: "Home", href: PATHS.home },
   { label: "Wedding Planning", href: PATHS.weddingPlanning },
-  { label: "Corporate & Social Event Planning", href: PATHS.corporateSocial },
-  { label: "Wedding Planner Indianapolis", href: PATHS.weddingPlannerIndy },
-  { label: "Corporate Events & Private Parties", href: PATHS.corporateParties },
+  { label: "Corporate & Social", href: PATHS.corporateSocial },
   { label: "Our Team", href: PATHS.team },
   { label: "Gallery", href: PATHS.gallery },
   { label: "FAQ", href: PATHS.faq },
   { label: "Publications", href: PATHS.publications },
+  { label: "Wedding Planner Indianapolis", href: PATHS.weddingPlannerIndy },
+  { label: "Corporate Events & Private Parties", href: PATHS.corporateParties },
   { label: "Book Online", href: PATHS.bookOnline },
   { label: "Blog", href: PATHS.blog },
+  { label: "Contact", href: PATHS.bookOnline },
   { label: "Privacy Policy", href: PATHS.privacy },
   { label: "Sitemap", href: PATHS.sitemap },
-];
-
-// Recent work row (Emily Dumont footer): six square photos from Jean's gallery.
-const RECENT = [
-  { photo: PHOTOS.specialPortrait, bw: false, position: "50% 25%" },
-  { photo: PHOTOS.specialDetail, bw: false, position: "50% 50%" },
-  { photo: PHOTOS.galleryCouple, bw: true, position: "50% 40%" },
-  { photo: PHOTOS.specialCeremony, bw: false, position: "50% 45%" },
-  { photo: PHOTOS.closingPortrait, bw: false, position: "50% 40%" },
-  { photo: PHOTOS.love3, bw: false, position: "50% 50%" },
 ] as const;
 
-const small = "font-sans text-[13px] leading-[24px] text-ivory";
-const linkCls = `link-gold ${small} hover:text-ivory`;
+const OFFICES = [
+  {
+    city: "Indianapolis",
+    lines: ["111 Monument Circle, Suite 252", "Salesforce Tower", "Indianapolis, IN 46204"],
+    phone: "317.774.4116",
+    tel: "+13177744116",
+  },
+  {
+    city: "Chicago",
+    lines: ["100 S State Street", "Chicago, IL 60603"],
+    phone: "463.271.5938",
+    tel: "+14632715938",
+  },
+] as const;
 
-export function SiteFooter({ showRecentWork = true }: { showRecentWork?: boolean }) {
+const caps = "font-sans text-[11px] font-medium uppercase leading-[18px] tracking-[0.16em]";
+const hover = "transition-opacity duration-[250ms] hover:opacity-60";
+const hairline = "h-px w-full bg-gold";
+
+/**
+ * Shared footer (Alex Collier structure, Blue Llama skin): centred logo, statement, email and
+ * socials; a gold hairline; Contact / Inquire / Navigate columns split by vertical hairlines;
+ * a second hairline; centred legal bar. Phones stack the same order, centred.
+ */
+export function SiteFooter() {
   return (
-    <>
-      {/* Repeating-name band (Alison Mae): same dark as the footer, so band + footer read as one block */}
-      <div className="bg-ink pb-10 pt-14 md:pt-20">
-        <Marquee label="Blue Llama Events" duration={40}>
-          {[0, 1].map((k) => (
-            <span
-              key={k}
-              className="whitespace-nowrap pr-[0.4em] font-display text-[9vw] uppercase leading-[1.1] text-ivory"
-            >
-              Blue Llama Events
-            </span>
-          ))}
-        </Marquee>
-        <div className="mt-8 h-px w-full bg-ivory/25 md:mt-12" aria-hidden="true" />
+    <footer data-testid="site-footer" className="bg-ivory text-ink">
+      <div className="container-bl pb-8 pt-14 md:pt-16">
+        <div className="flex flex-col items-center text-center">
+          <img
+            src={logoDark.url}
+            alt="Blue Llama Events — Thoughtfully Curated Events"
+            width={900}
+            height={448}
+            loading="lazy"
+            className="h-24 w-auto md:h-28"
+          />
+          <p className="mt-8 max-w-[26ch] font-display text-[24px] leading-[32px] md:text-[28px] md:leading-[36px]">
+            Planning weddings and events in Indianapolis and Chicago.
+          </p>
+          <a href="mailto:hello@bluellama.events" className={`${caps} ${hover} mt-6 break-all tracking-[0.22em]`}>
+            hello@bluellama.events
+          </a>
+          <SocialIcons only={["Instagram", "Facebook"]} className="mt-4 gap-1" />
+        </div>
+
+        <div className={`${hairline} mt-8`} aria-hidden="true" />
+
+        <div className="grid gap-12 py-12 text-center md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,1.5fr)] md:gap-0 md:py-10 md:text-left">
+          <div className="md:pr-10">
+            <h2 className="eyebrow">Contact</h2>
+            <div className="mt-6 space-y-6">
+              {OFFICES.map((o) => (
+                <address key={o.city} className="not-italic">
+                  <p className={caps}>{o.city}</p>
+                  <p className="mt-2 font-sans text-[14px] leading-[24px]">
+                    {o.lines.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </p>
+                  <a href={`tel:${o.tel}`} className={`${hover} font-sans text-[14px] leading-[24px]`}>
+                    {o.phone}
+                  </a>
+                </address>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col items-center justify-center text-center md:border-l md:border-gold md:px-10">
+            <p className="font-display text-[26px] italic leading-[32px] md:text-[28px]">Tell us about your day.</p>
+            <a href={PATHS.bookOnline} className="btn btn-primary mt-7">
+              Inquire
+            </a>
+          </div>
+
+          <nav aria-labelledby="footer-nav-title" className="md:border-l md:border-gold md:pl-10">
+            <h2 id="footer-nav-title" className="eyebrow">
+              Navigate the site
+            </h2>
+            <div className="mt-6 grid gap-y-3 sm:grid-cols-2 sm:gap-x-8">
+              {[LINKS.slice(0, 7), LINKS.slice(7)].map((group, g) => (
+                <ul key={g} className="space-y-3">
+                  {group.map((l) => (
+                    <li key={l.label}>
+                      <a href={l.href} className={`${caps} ${hover} block`}>
+                        {l.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </nav>
+        </div>
+
+        <div className={hairline} aria-hidden="true" />
+
+        <p className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center font-sans text-[10px] font-medium uppercase leading-[18px] tracking-[0.2em]">
+          <span className="w-full sm:w-auto">© 2026 Blue Llama Events</span>
+          <span aria-hidden="true" className="hidden sm:inline">|</span>
+          <a href={PATHS.privacy} className={`${hover} underline underline-offset-4`}>
+            Privacy Policy
+          </a>
+          <span aria-hidden="true">|</span>
+          <a href={PATHS.sitemap} className={`${hover} underline underline-offset-4`}>
+            Sitemap
+          </a>
+        </p>
       </div>
-
-      {/* Footer (Emily Dumont): big mark left; booking link, socials and a serif line right; */}
-      {/* details; copyright between two rules; recent-work photos along the bottom. */}
-      <footer className="bg-ink pt-10 text-ivory md:pt-14">
-        <div className="container-bl">
-          <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
-            <img
-              src={logoLight.url}
-              alt="Blue Llama Events — Thoughtfully Curated Events"
-              width={900}
-              height={448}
-              loading="lazy"
-              className="h-28 w-auto self-start md:h-40"
-            />
-            <div className="md:max-w-[520px] md:text-right">
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:justify-end">
-                <a href={PATHS.bookOnline} className="link-rule text-ivory">
-                  Schedule a Consultation
-                </a>
-                <SocialIcons className="-mx-2 text-ivory" />
-              </div>
-              <p className="mt-8 font-display text-[24px] font-light leading-[32px] text-ivory md:text-[28px] md:leading-[36px]">
-                Planning weddings and events in <span className="italic">Indianapolis and Chicago.</span>
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-14 grid gap-10 sm:grid-cols-2 md:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)]">
-            <address className="not-italic">
-              <p className="eyebrow text-ivory">Indianapolis</p>
-              <p className={`${small} mt-4`}>
-                111 Monument Circle Suite 252
-                <br />
-                Salesforce Tower
-              </p>
-              <a href="tel:+13177744116" className={linkCls}>
-                317.774.4116
-              </a>
-            </address>
-            <address className="not-italic">
-              <p className="eyebrow text-ivory">Chicago</p>
-              <p className={`${small} mt-4`}>100 S State Street</p>
-              <a href="tel:+14632715938" className={linkCls}>
-                463.271.5938
-              </a>
-            </address>
-            <div>
-              <p className="eyebrow text-ivory">Email</p>
-              <a href="mailto:hello@bluellama.events" className={`${linkCls} mt-4`}>
-                hello@bluellama.events
-              </a>
-            </div>
-            <nav aria-label="Footer">
-              <ul className="gap-x-8 sm:columns-2 [&>li]:break-inside-avoid">
-                {LINKS.map((l) => (
-                  <li key={l.label}>
-                    <a href={l.href} className={linkCls}>
-                      {l.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-        </div>
-
-        {/* Copyright sits between two rules that run to the screen edges */}
-        <div className="mt-14 flex items-center gap-6 md:mt-20 md:gap-16">
-          <span className="h-px flex-1 bg-ivory/60" aria-hidden="true" />
-          <p className="font-display text-[16px] italic text-ivory">© 2026 Blue Llama Events.</p>
-          <span className="h-px flex-1 bg-ivory/60" aria-hidden="true" />
-        </div>
-
-        {showRecentWork && <ul aria-label="Recent work" className="mt-10 grid grid-cols-3 gap-2 md:mt-14 md:grid-cols-6 md:gap-5">
-          {RECENT.map((r, i) => (
-            <li key={r.photo.src}>
-              <a href={PATHS.gallery} aria-label={`Recent work ${i + 1}: ${r.photo.alt}`} className="block">
-                <Placeholder
-                  label={`Recent work ${i + 1} — 1:1`}
-                  photo={r.photo}
-                  bw={r.bw}
-                  position={r.position}
-                  ratio="1 / 1"
-                  reveal={false}
-                />
-              </a>
-            </li>
-          ))}
-        </ul>}
-        <div className="h-10 md:h-14" aria-hidden="true" />
-      </footer>
-    </>
+    </footer>
   );
 }

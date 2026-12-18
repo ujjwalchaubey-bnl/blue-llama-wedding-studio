@@ -23,7 +23,7 @@ const STEPS = [
     photo: PHOTOS.stepDress,
     bw: false,
     position: "50% 50%",
-    text: "We only book one event per day, so your date gets our full attention.",
+    text: "On the day, we are your advocate, making sure every detail is executed just as you planned.",
   },
 ] as const;
 
@@ -73,7 +73,7 @@ export function HowItWorks() {
 
         <div data-reveal className="mt-12 text-center">
           <a href={PATHS.bookOnline} className="btn btn-primary">
-            Book a Consultation
+            Inquire
           </a>
         </div>
       </div>

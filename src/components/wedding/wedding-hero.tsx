@@ -27,7 +27,7 @@ export function WeddingHero() {
             </p>
             <div data-reveal style={delay(360)} className="mt-12">
               <a href={PATHS.bookOnline} className="btn btn-primary">
-                Schedule a Consultation
+                Inquire
               </a>
             </div>
           </div>

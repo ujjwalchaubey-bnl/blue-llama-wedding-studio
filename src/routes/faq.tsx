@@ -15,5 +15,5 @@ export const Route = createFileRoute("/faq")({
 });
 function FaqPage() {
   useScrollReveal();
-  return <div className="wp-page faq-page"><SiteHeader overFilm={false} /><main><FaqHero /><PlanningQuestions /><PracticalQuestions /><QuestionBand /></main><SiteFooter showRecentWork={false} /></div>;
+  return <div className="wp-page faq-page"><SiteHeader overFilm={false} /><main><FaqHero /><PlanningQuestions /><PracticalQuestions /><QuestionBand /></main><SiteFooter /></div>;
 }

@@ -49,7 +49,7 @@ export const TITLE = "Gallery";
 export const HIGHLIGHTS_LABEL = "Gallery Highlights";
 export const FEATURED_TITLE = "Featured Galleries";
 export const STATEMENT = "Imagine yours here.";
-export const BOOK_LABEL = "Book a Consultation";
+export const BOOK_LABEL = "Inquire";
 export const VIEW_LABEL = "View the Gallery";
 
 // S1 offset pair.

@@ -99,7 +99,7 @@ export function Services() {
               href={PATHS.bookOnline}
               className="btn btn-primary absolute bottom-0 left-1/2 z-10 w-[min(320px,80%)] -translate-x-1/2 translate-y-1/2 py-7 lg:left-0 lg:w-[360px] lg:-translate-x-[45%]"
             >
-              Schedule a Consultation
+              Inquire
             </a>
           </div>
         </div>

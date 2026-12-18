@@ -46,7 +46,7 @@ export function WhichOne() {
                   <h3 className="font-display text-[32px] leading-[38px] md:text-[40px] md:leading-[46px]">{c.title}</h3>
                   <p className="type-body mt-6 max-w-[440px]">{c.text}</p>
                   <a href={PATHS.bookOnline} className="btn btn-primary mt-8 px-6 py-3.5">
-                    Schedule a Consultation
+                    Inquire
                   </a>
                 </div>
               </li>

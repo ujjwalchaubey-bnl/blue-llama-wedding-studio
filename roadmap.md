@@ -1,11 +1,11 @@
 # Blue Llama Events — current work
 
 ## Current request
-- [x] Correct the three homepage services-row paragraphs.
-- [x] Add the three missing full How It Works step texts.
-- [x] Place Jean’s culture caption in What Makes Us Special.
-- [x] Restore the frozen page titles and meta descriptions.
-- [x] Verify only the requested changes and publish.
+- [x] New light shared footer (Alex Collier structure); old footer and name band removed.
+- [x] Every consultation button reads INQUIRE.
+- [x] "One event per day" removed everywhere; FAQ question 7 removed.
+- [x] Addresses confirmed (Suite 252).
+- [x] Publish.
 
 ## Completed for this request
 - [x] Publications: original content, three features, spotlight and six-photo ribbon.
@@ -22,6 +22,6 @@
 - [x] Desktop and phone checks passed for both revised openings.
 
 ## Waiting on Jean
-- Final photos and real testimonials.
+- Final photos and her best Google review testimonials (placeholders stay until then).
 - Team portraits, names, roles, biographies and Jean’s final introductory content.
 - Booking-page content if booking should happen inside this project; new-page buttons currently use Jean’s live booking page.

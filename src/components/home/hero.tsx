@@ -74,7 +74,7 @@ export function Hero() {
           </p>
           <div className="hero-rise mt-10" style={rise(900)}>
             <a href={PATHS.bookOnline} className="btn btn-light">
-              Schedule a Consultation
+              Inquire
             </a>
           </div>
         </div>
