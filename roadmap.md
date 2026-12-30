@@ -25,3 +25,7 @@
 - Final photos and her best Google review testimonials (placeholders stay until then).
 - Team portraits, names, roles, biographies and Jean’s final introductory content.
 - Booking-page content if booking should happen inside this project; new-page buttons currently use Jean’s live booking page.
+
+## Wix rebuild help (site stays frozen)
+- [x] Desktop text and size spreadsheet: one sheet per page, section by section, plus font files.
+- [x] Wix draft measured; "Wix now" and "what to change" columns added beside the Lovable values.
